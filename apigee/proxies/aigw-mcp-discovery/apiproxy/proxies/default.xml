@@ -12,7 +12,7 @@
  limitations under the License.
 -->
 <ProxyEndpoint name="default">
-  <Description>MCP Discovery Proxy: Apigee exposes the Cymbal Retail API operations as MCP tools.</Description>
+  <Description>Shared MCP Discovery Proxy: exposes multiple OpenAPI specs (Retail, Weather, etc.) as MCP tools governed per API Product.</Description>
   <FaultRules>
     <FaultRule name="tool-quota">
       <Step>
@@ -51,6 +51,10 @@
         <Step>
           <Name>VA-VerifyAPIKey</Name>
           <Condition>(parsepayload.PP-ParseMcp.json-rpc.request.method != "initialize") and (parsepayload.PP-ParseMcp.json-rpc.request.method != "ping") and NOT (parsepayload.PP-ParseMcp.json-rpc.request.method =| "notifications/")</Condition>
+        </Step>
+        <Step>
+          <Name>MLC-MonetizationCheck</Name>
+          <Condition>verifyapikey.VA-VerifyAPIKey.client_id != null</Condition>
         </Step>
         <Step>
           <Name>Q-McpToolQuota</Name>

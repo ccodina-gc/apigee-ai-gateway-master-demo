@@ -1,0 +1,35 @@
+<APIProxy revision="2" name="aigw-mcp-discovery">
+    <DisplayName>AI Gateway - MCP Discovery Proxy</DisplayName>
+    <Description>Shared MCP Discovery Proxy generated from OpenAPI specs in resources/oas/ (retail-openapi.yaml, weather-mcp-openapi.yaml).</Description>
+    <CreatedAt>1797634761970</CreatedAt>
+    <LastModifiedAt>1797634761970</LastModifiedAt>
+    <BasePaths>/mcp</BasePaths>
+    <Policies>
+        <Policy>MLC-MonetizationCheck</Policy>
+        <Policy>JS-McpFallback</Policy>
+        <Policy>AM-Err-McpQuota</Policy>
+        <Policy>AM-Err-McpParse</Policy>
+        <Policy>JS-Finalize</Policy>
+        <Policy>AM-CleanRequest</Policy>
+        <Policy>PP-ParseMcp</Policy>
+        <Policy>AM-McpFallbackResponse</Policy>
+        <Policy>Q-McpToolQuota</Policy>
+        <Policy>VA-VerifyAPIKey</Policy>
+        <Policy>ML-Log</Policy>
+        <Policy>AM-Err-McpUnauthorized</Policy>
+        <Policy>RF-MethodNotAllowed</Policy>
+        <Policy>AM-Err-McpForbidden</Policy>
+    </Policies>
+    <ProxyEndpoints>
+        <ProxyEndpoint>default</ProxyEndpoint>
+    </ProxyEndpoints>
+    <Resources>
+        <Resource>oas://weather-mcp-openapi.yaml</Resource>
+        <Resource>oas://retail-openapi.yaml</Resource>
+        <Resource>jsc://aigw-mcp-fallback.js</Resource>
+        <Resource>jsc://aigw-finalize.js</Resource>
+    </Resources>
+    <TargetEndpoints>
+        <TargetEndpoint>default</TargetEndpoint>
+    </TargetEndpoints>
+</APIProxy>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Javascript continueOnError="true" enabled="true" timeLimit="500" name="JS-Finalize">
+  <DisplayName>JS-Finalize</DisplayName>
+  <Properties>
+    <Property name="capability">security-demo</Property>
+    <Property name="readResponse">false</Property>
+  </Properties>
+  <ResourceURL>jsc://aigw-finalize.js</ResourceURL>
+</Javascript>

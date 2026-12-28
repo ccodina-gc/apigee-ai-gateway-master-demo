@@ -17,7 +17,7 @@
 /*
  * aigw-mcp-fallback.js - built-in MCP server used ONLY while the Apigee managed MCP server
  * (ORG.mcp.apigee.internal) is not reachable, e.g. while the MCP Discovery Proxy is still
- * provisioning. It runs in a target FaultRule of aigw-mcp-retail.
+ * provisioning. It runs in a target FaultRule of aigw-mcp-discovery.
  *
  * Same tool catalog the MCP Discovery Proxy generates from resources/oas/retail-openapi.yaml
  * (tool name = operationId). tools/list is filtered with apiproduct.operation.payload.tools,
@@ -26,7 +26,7 @@
  *
  * Output: aigw.mcp_fb.status / aigw.mcp_fb.reason / aigw.mcp_fb.body (AM-McpFallbackResponse)
  */
-var RETAIL_BASE = 'https://__APIGEE_HOST__/v1/aigw/retail';
+var RETAIL_BASE = 'https://34.120.35.180.nip.io/v1/aigw/retail';
 
 function v(name) {
   var x = context.getVariable(name);

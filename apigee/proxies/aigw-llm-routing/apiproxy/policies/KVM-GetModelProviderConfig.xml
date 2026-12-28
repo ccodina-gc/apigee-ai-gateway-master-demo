@@ -14,7 +14,7 @@
 <KeyValueMapOperations continueOnError="false" enabled="true" name="KVM-GetModelProviderConfig">
   <DisplayName>KVM-GetModelProviderConfig</DisplayName>
   <ExpiryTimeInSecs>300</ExpiryTimeInSecs>
-  <MapName>__ROUTING_KVM_NAME__</MapName>
+  <MapName>aigw-llm-routing-config</MapName>
   <Get assignTo="targetUrlTemplate">
     <Key>
       <Parameter ref="modelProvider"/>

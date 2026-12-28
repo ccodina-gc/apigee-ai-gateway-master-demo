@@ -12,7 +12,7 @@
  limitations under the License.
 -->
 <TargetEndpoint name="default">
-  <Description>Apigee managed MCP server (tools generated from the OpenAPI spec)</Description>
+  <Description>Apigee managed MCP server (tools generated from OpenAPI specs in resources/oas/)</Description>
   <FaultRules>
     <FaultRule name="managed-mcp-unavailable">
       <Step>
@@ -36,6 +36,6 @@
     <Properties>
       <Property name="io.timeout.millis">120000</Property>
     </Properties>
-    <URL>https://__PROJECT_ID__.mcp.apigee.internal/mcp</URL>
+    <URL>https://apigee-demos-518114.mcp.apigee.internal/mcp</URL>
   </HTTPTargetConnection>
 </TargetEndpoint>
