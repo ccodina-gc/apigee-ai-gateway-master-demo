@@ -12,8 +12,15 @@
  limitations under the License.
 -->
 <ProxyEndpoint name="default">
-  <Description>LLM routing by header (x-llm-provider: google | anthropic) across Gemini 3.5 Flash and Claude Sonnet 5.5 (Model Garden).</Description>
-  <FaultRules/>
+  <Description>LLM routing by header (x-llm-provider: google | anthropic) across Gemini 3.5 Flash and Claude Sonnet 5.5 (Model Garden), with Apigee Monetization enforcement.</Description>
+  <FaultRules>
+    <FaultRule name="product-quota">
+      <Step>
+        <Name>AM-Err-ProductQuota</Name>
+      </Step>
+      <Condition>fault.name = "QuotaViolation"</Condition>
+    </FaultRule>
+  </FaultRules>
   <DefaultFaultRule name="default-fault">
     <Step>
       <Name>AM-Err-Forbidden</Name>
@@ -32,6 +39,13 @@
       <Request>
         <Step>
           <Name>VA-VerifyAPIKey</Name>
+        </Step>
+        <Step>
+          <Name>MLC-MonetizationCheck</Name>
+        </Step>
+        <Step>
+          <Name>Q-ProductQuota</Name>
+          <Condition>apiproduct.developer.quota.limit != null</Condition>
         </Step>
         <Step>
           <Name>EV-ExtractFields</Name>

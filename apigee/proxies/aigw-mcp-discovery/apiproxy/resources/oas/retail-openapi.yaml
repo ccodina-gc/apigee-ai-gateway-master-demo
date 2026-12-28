@@ -23,7 +23,7 @@ info:
     sucursales y ordenes de compra.
   version: 1.0.0
 servers:
-  - url: https://__APIGEE_HOST__/v1/aigw/retail
+  - url: https://34.120.35.180.nip.io/v1/aigw/retail
     description: Apigee eval
 paths:
   /products:

@@ -43,6 +43,6 @@
     <Properties>
       <Property name="io.timeout.millis">120000</Property>
     </Properties>
-    <URL>https://__LLM_HOST__/v1/projects/__PROJECT_ID__/locations/__LLM_LOCATION__/endpoints/openapi</URL>
+    <URL>https://aiplatform.googleapis.com/v1/projects/apigee-demos-518114/locations/global/endpoints/openapi</URL>
   </HTTPTargetConnection>
 </TargetEndpoint>

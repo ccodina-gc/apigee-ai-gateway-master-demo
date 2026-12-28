@@ -18,7 +18,13 @@
       <Step>
         <Name>AM-Err-McpQuota</Name>
       </Step>
-      <Condition>fault.name = "QuotaViolation"</Condition>
+      <Condition>(fault.name = "QuotaViolation") and (proxy.pathsuffix MatchesPath "/mcp/bigquery")</Condition>
+    </FaultRule>
+    <FaultRule name="product-quota">
+      <Step>
+        <Name>AM-Err-ProductQuota</Name>
+      </Step>
+      <Condition>(fault.name = "QuotaViolation") and (proxy.pathsuffix MatchesPath "/chat/completions")</Condition>
     </FaultRule>
   </FaultRules>
   <DefaultFaultRule name="default-fault">
@@ -54,7 +60,7 @@
   </PreFlow>
   <Flows>
     <Flow name="mcp-bigquery">
-      <Description>Remote BigQuery MCP server (Streamable HTTP)</Description>
+      <Description>Remote BigQuery MCP server (Streamable HTTP) with Apigee Monetization</Description>
       <Request>
         <Step>
           <Name>PP-ParseMcp</Name>
@@ -62,6 +68,10 @@
         <Step>
           <Name>VA-VerifyAPIKey</Name>
           <Condition>(parsepayload.PP-ParseMcp.json-rpc.request.method != "initialize") and (parsepayload.PP-ParseMcp.json-rpc.request.method != "ping") and NOT (parsepayload.PP-ParseMcp.json-rpc.request.method =| "notifications/")</Condition>
+        </Step>
+        <Step>
+          <Name>MLC-MonetizationCheck</Name>
+          <Condition>verifyapikey.VA-VerifyAPIKey.client_id != null</Condition>
         </Step>
         <Step>
           <Name>Q-McpToolQuota</Name>
@@ -72,10 +82,17 @@
       <Condition>proxy.pathsuffix MatchesPath "/mcp/bigquery"</Condition>
     </Flow>
     <Flow name="chat-stream">
-      <Description>Gemini streaming (Server-Sent Events)</Description>
+      <Description>Gemini streaming (Server-Sent Events) with Apigee Monetization</Description>
       <Request>
         <Step>
           <Name>VA-VerifyAPIKey</Name>
+        </Step>
+        <Step>
+          <Name>MLC-MonetizationCheck</Name>
+        </Step>
+        <Step>
+          <Name>Q-ProductQuota</Name>
+          <Condition>apiproduct.developer.quota.limit != null</Condition>
         </Step>
       </Request>
       <Response/>

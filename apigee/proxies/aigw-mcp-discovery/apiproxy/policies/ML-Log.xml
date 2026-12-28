@@ -14,13 +14,13 @@
 <MessageLogging continueOnError="true" enabled="true" name="ML-Log">
   <DisplayName>ML-Log</DisplayName>
   <CloudLogging>
-    <LogName>projects/{organization.name}/logs/__LOG_NAME__</LogName>
+    <LogName>projects/{organization.name}/logs/aigw-demo</LogName>
     <!-- Compact JSON entry built by JS-Finalize (aigw-finalize.js): only non-empty fields. -->
     <Message contentType="application/json">{aigw.log_json}</Message>
     <Labels>
       <Label>
         <Key>proxy</Key>
-        <Value>aigw-mcp-retail</Value>
+        <Value>aigw-mcp-discovery</Value>
       </Label>
       <Label>
         <Key>capability</Key>

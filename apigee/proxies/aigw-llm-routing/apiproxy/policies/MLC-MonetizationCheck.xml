@@ -11,7 +11,7 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 -->
-<APIProxy name="aigw-mcp-retail">
-  <DisplayName>AI Gateway - MCP Discovery Proxy (Cymbal Retail)</DisplayName>
-  <Description>MCP Discovery Proxy generated from resources/oas/retail-openapi.yaml.</Description>
-</APIProxy>
+<MonetizationLimitsCheck continueOnError="false" enabled="true" name="MLC-MonetizationCheck">
+  <DisplayName>MLC-MonetizationCheck</DisplayName>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</MonetizationLimitsCheck>

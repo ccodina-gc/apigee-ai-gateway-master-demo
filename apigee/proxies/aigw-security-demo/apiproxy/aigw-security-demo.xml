@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<APIProxy name="aigw-security-demo">
+  <DisplayName>AI Gateway - Advanced API Security Demo (Unprotected)</DisplayName>
+  <Description>Intentionally unprotected mock catalog API to demonstrate Risk Assessment posture vs aigw-gateway and Abuse Detection load tests.</Description>
+</APIProxy>

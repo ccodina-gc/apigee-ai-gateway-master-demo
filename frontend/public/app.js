@@ -17,6 +17,10 @@
 // AI Gateway demo portal: vanilla single-page app (ES module, no build step).
 
 import { CAPABILITIES, chat } from './scenarios.js';
+import { MONETIZATION_NAV, renderMonetizationView } from './monetization.js';
+import { SECURITY_NAV, renderSecurityView } from './security.js';
+
+const ADDONS = [MONETIZATION_NAV, SECURITY_NAV];
 
 /* ════════════════════════════════ Constants ════════════════════════════════ */
 
@@ -443,6 +447,7 @@ function renderTopbar() {
 
 function currentRoute() {
   const id = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split(/[/?]/)[0];
+  if (ADDONS.some((a) => a.id === id)) return id;
   return capById(id) ? id : 'home';
 }
 
@@ -459,15 +464,18 @@ function renderRail() {
     railItem(home),
     h('span', { class: 'rail-sep', 'aria-hidden': 'true' }),
     ...CAPABILITIES.map(railItem),
+    h('span', { class: 'rail-sep', 'aria-hidden': 'true' }),
+    h('span', { class: 'rail-group-label', 'aria-hidden': 'true' }, 'ADD-ONS'),
+    ...ADDONS.map(railItem),
   );
 }
 
 function railItem(item) {
   const active = state.route === item.id;
   return h('a', {
-    class: `rail-item a-${item.color}${active ? ' active' : ''}`,
+    class: `rail-item a-${item.color}${item.addon ? ' is-addon' : ''}${active ? ' active' : ''}`,
     href: item.id === 'home' ? '#/' : `#/${item.id}`,
-    title: item.name,
+    title: item.addon ? `${item.name} (Apigee Add-on)` : item.name,
     'aria-current': active ? 'page' : null,
   },
   h('span', { class: 'rail-pill' }, icon(item.icon, active ? 'fill' : '')),
@@ -475,6 +483,16 @@ function railItem(item) {
 }
 
 function renderMain() {
+  if (state.route === MONETIZATION_NAV.id) {
+    $('#main').replaceChildren(renderMonetizationView({ config: state.config, toast, copyText }));
+    document.title = `${MONETIZATION_NAV.name} · AI Gateway`;
+    return;
+  }
+  if (state.route === SECURITY_NAV.id) {
+    $('#main').replaceChildren(renderSecurityView({ config: state.config, toast, copyText }));
+    document.title = `${SECURITY_NAV.name} · AI Gateway`;
+    return;
+  }
   const cap = capById(state.route);
   $('#main').replaceChildren(cap ? renderCapability(cap) : renderHome());
   document.title = cap ? `${cap.name} · AI Gateway` : 'AI Gateway · Apigee';
@@ -498,10 +516,14 @@ function renderHome() {
     h('section', { class: 'hero' },
       h('span', { class: 'eyebrow' }, logo('sm'), 'Apigee AI Gateway'),
       h('h1', null, 'Gobierna, protege y optimiza ', h('span', { class: 'grad-text' }, 'el tráfico de IA')),
-      h('p', { class: 'lead' }, 'Ocho capacidades listas para probar en vivo.')),
+      h('p', { class: 'lead' }, 'Ocho capacidades de AI Gateway y dos Add-ons de Apigee listos para probar en vivo.')),
     renderArch(),
-    h('div', { class: 'section-head' }, h('span', { class: 'section-label' }, 'Capacidades')),
-    h('div', { class: 'cap-grid' }, CAPABILITIES.map(capCard)));
+    h('div', { class: 'section-head' }, h('span', { class: 'section-label' }, 'Capacidades de AI Gateway')),
+    h('div', { class: 'cap-grid' }, CAPABILITIES.map(capCard)),
+    h('div', { class: 'section-head addon-section-head' },
+      h('span', { class: 'section-label' }, 'Apigee Add-ons'),
+      h('span', { class: 'addon-head-sub' }, 'Monetización y Seguridad Avanzada')),
+    h('div', { class: 'addon-grid' }, ADDONS.map(capCard)));
 }
 
 function renderArch() {
@@ -514,16 +536,18 @@ function renderArch() {
     link(),
     h('div', { class: 'arch-node gw' },
       h('div', { class: 'gw-title' }, logo(), 'Apigee AI Gateway'),
-      h('div', { class: 'gw-caps' }, CAPABILITIES.map((cap) => h('a', {
-        class: `gw-cap a-${cap.color}`, href: `#/${cap.id}`, title: cap.name, 'aria-label': cap.name,
+      h('div', { class: 'gw-caps' }, [...CAPABILITIES, ...ADDONS].map((cap) => h('a', {
+        class: `gw-cap a-${cap.color}${cap.addon ? ' is-addon' : ''}`, href: `#/${cap.id}`, title: cap.name, 'aria-label': cap.name,
       }, icon(cap.icon))))),
     link(),
     node(['auto_awesome', 'deployed_code', 'hub'], 'Gemini · Model Garden · MCP'));
 }
 
 function capCard(cap) {
-  return h('a', { class: `cap-card a-${cap.color}`, href: `#/${cap.id}` },
-    h('span', { class: 'cap-card-icon' }, icon(cap.icon)),
+  return h('a', { class: `cap-card a-${cap.color}${cap.addon ? ' is-addon' : ''}`, href: `#/${cap.id}` },
+    h('div', { class: 'cap-card-top' },
+      h('span', { class: `cap-card-icon${cap.addon ? ' is-addon-icon' : ''}` }, icon(cap.icon)),
+      cap.addon ? h('span', { class: `addon-pill a-${cap.color}` }, icon('auto_awesome'), 'ADD-ON') : null),
     h('span', { class: 'cap-card-name' }, cap.name),
     h('span', { class: 'cap-card-tag' }, cap.tagline),
     h('span', { class: 'cap-card-cta' }, 'Probar', icon('arrow_forward')));

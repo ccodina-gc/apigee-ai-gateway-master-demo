@@ -53,10 +53,10 @@ function extractText(content) {
   return content ? JSON.stringify(content) : '';
 }
 
-var DEFAULT_GOOGLE_URL = 'https://__LLM_HOST__/v1/projects/__PROJECT_ID__/locations/__LLM_LOCATION__/endpoints/openapi/chat/completions';
-var DEFAULT_GOOGLE_MODEL = '__ROUTING_GEMINI_MODEL__';
-var DEFAULT_ANTHROPIC_URL = 'https://__ROUTING_CLAUDE_HOST__/v1/projects/__PROJECT_ID__/locations/__ROUTING_CLAUDE_LOCATION__/publishers/anthropic/models/__ROUTING_CLAUDE_MODEL__:rawPredict';
-var DEFAULT_ANTHROPIC_MODEL = '__ROUTING_CLAUDE_MODEL__';
+var DEFAULT_GOOGLE_URL = 'https://aiplatform.googleapis.com/v1/projects/apigee-demos-518114/locations/global/endpoints/openapi/chat/completions';
+var DEFAULT_GOOGLE_MODEL = 'google/gemini-3.5-flash';
+var DEFAULT_ANTHROPIC_URL = 'https://aiplatform.googleapis.com/v1/projects/apigee-demos-518114/locations/global/publishers/anthropic/models/claude-sonnet-5-5:rawPredict';
+var DEFAULT_ANTHROPIC_MODEL = 'claude-sonnet-5-5';
 
 if (mode === 'validate') {
   var body = parseJson(v('request.content')) || {};
@@ -230,7 +230,7 @@ if (mode === 'validate') {
         status: status,
         proxy: v('apiproxy.name'),
         requestId: v('messageid'),
-        message: 'Apigee enruto correctamente la llamada al TargetEndpoint "anthropic" (publishers/anthropic/models/' + servedModel + ':rawPredict via KVM), pero el proyecto __PROJECT_ID__ aun requiere habilitar el modelo de Anthropic por unica vez en Vertex AI Model Garden.',
+        message: 'Apigee enruto correctamente la llamada al TargetEndpoint "anthropic" (publishers/anthropic/models/' + servedModel + ':rawPredict via KVM), pero el proyecto apigee-demos-518114 aun requiere habilitar el modelo de Anthropic por unica vez en Vertex AI Model Garden.',
         details: {
           llmProvider: 'anthropic',
           targetEndpoint: 'anthropic',

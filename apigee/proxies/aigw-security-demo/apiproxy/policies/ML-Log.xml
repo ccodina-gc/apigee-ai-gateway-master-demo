@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<MessageLogging continueOnError="true" enabled="true" name="ML-Log">
+  <DisplayName>ML-Log</DisplayName>
+  <CloudLogging>
+    <LogName>projects/{organization.name}/logs/aigw-demo</LogName>
+    <Message contentType="application/json">{aigw.log_json}</Message>
+    <Labels>
+      <Label>
+        <Key>proxy</Key>
+        <Value>aigw-security-demo</Value>
+      </Label>
+      <Label>
+        <Key>capability</Key>
+        <Value>security-demo</Value>
+      </Label>
+    </Labels>
+  </CloudLogging>
+</MessageLogging>

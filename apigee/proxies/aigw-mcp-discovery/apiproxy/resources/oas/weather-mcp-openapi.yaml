@@ -1,0 +1,147 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# OpenAPI spec of the Weather Demo API (proxy weather-api).
+# Exposed as MCP tools alongside retail-openapi.yaml by the shared MCP Discovery Proxy
+# (aigw-mcp-discovery), and selectively granted per API Product.
+openapi: 3.0.3
+info:
+  title: Weather Demo API
+  description: API de clima para consultar el tiempo actual y el pronóstico extendido por ciudad.
+  version: 1.0.0
+servers:
+  - url: https://34.120.35.180.nip.io
+    description: Apigee Environment Group Runtime Hostname
+paths:
+  /weather/current:
+    get:
+      summary: Obtener el clima actual de una ciudad
+      description: Devuelve la temperatura actual, condición climática, humedad y viento para la ciudad solicitada.
+      operationId: getCurrentWeather
+      tags:
+        - weather
+      parameters:
+        - name: city
+          in: query
+          required: true
+          description: Nombre de la ciudad a consultar (por ejemplo, Buenos Aires, Madrid, Tokio).
+          schema:
+            type: string
+        - name: units
+          in: query
+          required: false
+          description: Unidad de temperatura deseada (celsius o fahrenheit). Por defecto celsius.
+          schema:
+            type: string
+            enum:
+              - celsius
+              - fahrenheit
+            default: celsius
+      responses:
+        "200":
+          description: Datos actuales del clima
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentWeather"
+        "400":
+          description: Parámetro city faltante o inválido
+  /weather/forecast:
+    get:
+      summary: Obtener el pronóstico extendido de una ciudad
+      description: Devuelve el pronóstico diario con temperaturas mínimas, máximas y condición esperada para los próximos días (1 a 5).
+      operationId: getWeatherForecast
+      tags:
+        - weather
+      parameters:
+        - name: city
+          in: query
+          required: true
+          description: Nombre de la ciudad a consultar (por ejemplo, Madrid, Bogotá, San Francisco).
+          schema:
+            type: string
+        - name: days
+          in: query
+          required: false
+          description: Cantidad de días de pronóstico a devolver (entre 1 y 5, por defecto 3).
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 3
+        - name: units
+          in: query
+          required: false
+          description: Unidad de temperatura deseada (celsius o fahrenheit).
+          schema:
+            type: string
+            enum:
+              - celsius
+              - fahrenheit
+            default: celsius
+      responses:
+        "200":
+          description: Pronóstico extendido del clima
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherForecast"
+        "400":
+          description: Parámetro city faltante o inválido
+components:
+  schemas:
+    CurrentWeather:
+      type: object
+      properties:
+        city:
+          type: string
+        country:
+          type: string
+        temperature:
+          type: number
+        unit:
+          type: string
+        condition:
+          type: string
+        humidityPercent:
+          type: integer
+        windKmh:
+          type: number
+        observedAt:
+          type: string
+          format: date-time
+    WeatherForecast:
+      type: object
+      properties:
+        city:
+          type: string
+        country:
+          type: string
+        days:
+          type: integer
+        forecast:
+          type: array
+          items:
+            type: object
+            properties:
+              dayOffset:
+                type: integer
+              condition:
+                type: string
+              minTemp:
+                type: number
+              maxTemp:
+                type: number
+              unit:
+                type: string

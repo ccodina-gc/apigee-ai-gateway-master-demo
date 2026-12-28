@@ -282,7 +282,7 @@ export const CAPABILITIES = [
     shortName: 'MCP',
     icon: 'hub',
     color: 'green',
-    proxy: 'aigw-mcp-retail',
+    proxy: 'aigw-mcp-discovery',
     tagline: 'Convierte tus APIs en herramientas MCP gobernadas por API Products.',
     flow: ['Agente', 'VerifyAPIKey', 'MCP Discovery', 'Tools del API Product', 'Quota', 'Retail API', 'Logging'],
     endpoint: { method: 'POST', path: '/mcp' },

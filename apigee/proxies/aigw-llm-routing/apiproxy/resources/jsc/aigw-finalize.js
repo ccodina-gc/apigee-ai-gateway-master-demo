@@ -134,17 +134,22 @@ function num(name) { var x = parseFloat(v(name)); return isNaN(x) ? null : x; }
 var MAX_SANE = 1e15;
 var qUsed = num('ratelimit.LTQ-Count.used.count');
 if (qUsed === null) { qUsed = num('ratelimit.LTQ-Enforce.used.count'); }
+if (qUsed === null) { qUsed = num('ratelimit.Q-ProductQuota.used.count'); }
+if (qUsed === null) { qUsed = num('ratelimit.Q-McpToolQuota.used.count'); }
 var qAllowed = num('ratelimit.LTQ-Enforce.allowed.count');
 if (qAllowed === null || qAllowed >= MAX_SANE) {
   var qAllowed2 = num('ratelimit.LTQ-Count.allowed.count');
   qAllowed = (qAllowed2 !== null && qAllowed2 < MAX_SANE) ? qAllowed2 : null;
 }
+if (qAllowed === null) { qAllowed = num('ratelimit.Q-ProductQuota.allowed.count'); }
+if (qAllowed === null) { qAllowed = num('ratelimit.Q-McpToolQuota.allowed.count'); }
 if (qUsed !== null) { context.setVariable('aigw.quota.used', String(qUsed)); }
 if (qAllowed !== null) {
   context.setVariable('aigw.quota.allowed', String(qAllowed));
   if (qUsed !== null) { context.setVariable('aigw.quota.available', String(Math.max(0, qAllowed - qUsed))); }
 }
-var expiry = v('ratelimit.LTQ-Enforce.expiry.time') || v('ratelimit.LTQ-Count.expiry.time');
+var expiry = v('ratelimit.LTQ-Enforce.expiry.time') || v('ratelimit.LTQ-Count.expiry.time')
+  || v('ratelimit.Q-ProductQuota.expiry.time') || v('ratelimit.Q-McpToolQuota.expiry.time');
 if (expiry !== '' && expiry !== '0' && expiry !== '-1') { setVar('aigw.quota.reset', expiry); }
 
 // ---------------------------------------------------------------- outcome ----
@@ -182,7 +187,12 @@ header('x-aigw-tokens-charged', v('aigw.tokens.charged'));
 header('x-aigw-armor-prompt', v('aigw.armor.prompt'));
 header('x-aigw-armor-response', v('aigw.armor.response'));
 header('x-aigw-armor-filters', v('aigw.armor.filters'));
-header('x-aigw-plan', v('aigw.plan'));
+header('x-aigw-plan', first(v('aigw.plan'), v('apiproduct.name')));
+header('x-aigw-apiproduct', v('apiproduct.name'));
+header('x-aigw-app', v('developer.app.name'));
+header('x-aigw-developer', v('developer.email'));
+header('x-aigw-usage-prompt', v('aigw.usage.prompt'));
+header('x-aigw-usage-completion', v('aigw.usage.completion'));
 header('x-aigw-prompt-tokens', v('aigw.tokens.prompt_estimate'));
 header('x-aigw-quota-used', v('aigw.quota.used'));
 header('x-aigw-quota-allowed', v('aigw.quota.allowed'));
